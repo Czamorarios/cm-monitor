@@ -17,7 +17,7 @@
   },
   "sitio": {
     "principal": "https://cmillonario.com",
-    "marcadorHtml": "CMillonario - Jugar es f",
+    "marcadorHtml": "CMillonario, distribuidor autorizado",
     "dominios": [
       {
         "url": "https://cmillonario.com",
@@ -29,11 +29,14 @@
       },
       {
         "url": "https://cmillonario.mx",
-        "sev": "aviso"
+        "sev": "aviso",
+        "marcador": "CMillonario - Jugar es f",
+        "_nota": "El .mx sirve un deploy mas VIEJO que el .com (titulo 'CMillonario - Jugar es facil'); por eso su marcador es distinto. Si el equipo actualiza el .mx al build nuevo, quitar este 'marcador' para que use el global."
       },
       {
         "url": "https://www.cmillonario.mx",
-        "sev": "aviso"
+        "sev": "aviso",
+        "marcador": "CMillonario - Jugar es f"
       }
     ],
     "ipsEsperadas": [

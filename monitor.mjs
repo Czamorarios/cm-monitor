@@ -572,7 +572,10 @@ function construirRevisiones(cfg) {
         const r = await pedir(d.url, { timeoutMs: U.timeoutMs, leerCuerpo: true, reintentosRed: 2 });
         if (!r.ok) return { ok: false, detalle: r.error, ms: r.ms };
         if (r.code !== 200) return { ok: false, detalle: `HTTP ${r.code}`, ms: r.ms };
-        if (!r.texto?.includes(cfg.sitio.marcadorHtml)) return { ok: false, detalle: 'HTTP 200 sin el marcador de contenido', ms: r.ms };
+        // Marcador por dominio (d.marcador) si lo trae; si no, el global. Util cuando un
+        // dominio sirve un build distinto (p.ej. .mx quedo en un deploy mas viejo que .com).
+        const marcador = d.marcador || cfg.sitio.marcadorHtml;
+        if (!r.texto?.includes(marcador)) return { ok: false, detalle: `HTTP 200 sin el marcador de contenido ("${marcador}")`, ms: r.ms };
         return { ok: true, detalle: `HTTP 200 (${r.ms} ms)`, ms: r.ms };
       },
     });
