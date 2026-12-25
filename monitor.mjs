@@ -414,7 +414,10 @@ async function sesionDePrueba(cfg) {
         const r = await pedir(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${cfg.firebase.apiKeyPublica}`, {
           metodo: 'POST', headers: { 'Content-Type': 'application/json' },
           timeoutMs: cfg.umbrales.timeoutMs, leerCuerpo: true,
-          cuerpo: JSON.stringify({ email: correo, password: clave, returnSecureToken: true }),
+          // clientType: Firebase activo reCAPTCHA (modo auditoria) en el login ~dic-2026;
+          // sin este campo responde 400 MISSING_CLIENT_TYPE. Con el, entra. Si algun dia
+          // pasan a ENFORCE haria falta ademas un recaptchaToken.
+          cuerpo: JSON.stringify({ email: correo, password: clave, returnSecureToken: true, clientType: 'CLIENT_TYPE_WEB' }),
         });
         if (r.ok && r.code === 200) {
           try {
@@ -457,7 +460,10 @@ async function sesionCMS(cfg) {
         const r = await pedir(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${cfg.firebase.apiKeyPublica}`, {
           metodo: 'POST', headers: { 'Content-Type': 'application/json' },
           timeoutMs: cfg.umbrales.timeoutMs, leerCuerpo: true,
-          cuerpo: JSON.stringify({ email: correo, password: clave, returnSecureToken: true }),
+          // clientType: Firebase activo reCAPTCHA (modo auditoria) en el login ~dic-2026;
+          // sin este campo responde 400 MISSING_CLIENT_TYPE. Con el, entra. Si algun dia
+          // pasan a ENFORCE haria falta ademas un recaptchaToken.
+          cuerpo: JSON.stringify({ email: correo, password: clave, returnSecureToken: true, clientType: 'CLIENT_TYPE_WEB' }),
         });
         if (r.ok && r.code === 200) {
           try {
